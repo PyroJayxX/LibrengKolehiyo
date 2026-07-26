@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf4e6;
+  --foreground: #241b12;
 }
 
 @theme inline {
+  --color-paper: #fbf4e6;
+  --color-paper-dim: #f2e6cc;
+  --color-paper-line: #e6d5ae;
+
+  --color-ink: #241b12;
+  --color-ink-soft: #5a5142;
+
+  --color-sun: #f2b705;
+  --color-sun-dark: #cf9d03;
+  --color-sun-light: #fce7a3;
+
+  --color-green: #0f5c4a;
+  --color-green-dark: #0a4536;
+  --color-green-light: #e3efe9;
+  --color-green-mid: #16755f;
+
+  --color-route: #c0392b;
+  --color-route-light: #f7e6e2;
+
+  --color-private: #fbe9df;
+  --color-private-ink: #a04a1f;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-baloo), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+
+  --radius-card: 1rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+/* Dotted "route" line used behind the hero journey signature (3 stops) */
+.route-track {
+  position: relative;
+}
+
+.route-track::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-route) 0 10px,
+    transparent 10px 18px
+  );
 }
